@@ -23,7 +23,25 @@ app.get('/math/circle/:r', (req, res) => {
 
 
 //TODO2
+app.get('/math/rectangle/:width/:height', (req, res) => {
+  const widthRaw = req.params.width;
+  const width = parseFloat(widthRaw);
+  const heightRaw = req.params.height;
+  const height = parseFloat(heightRaw);
+  
 
+  if (Number.isNaN(width) || Number.isNaN(height)) {
+    return res.status(400).json({ error: 'Podaj dodatnią liczbę.' });
+  }
+
+  const area = width * height;
+  const perimeter = 2 * (width + height);
+
+  res.json({
+    area: area.toFixed(2),
+    perimeter: perimeter.toFixed(2)
+  });
+});
 
 //TODO3
 
