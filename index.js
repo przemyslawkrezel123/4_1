@@ -44,7 +44,35 @@ app.get('/math/rectangle/:width/:height', (req, res) => {
 });
 
 //TODO3
+app.get('/math/power/:base/:exponent', (req, res) => {
+  const baseRaw = req.params.base;
+  const base = parseFloat(baseRaw);
+  const exponentRaw = req.params.exponent;
+  const exponent = parseFloat(exponentRaw);
+  let root = req.query.root;
 
+ 
+
+  if (Number.isNaN(base) || Number.isNaN(exponent)) {
+    return res.status(400).json({ error: 'Podaj liczbę.' });
+  }
+
+  const result = Math.pow(base, exponent);
+
+  if(root == 'true') {
+    root = Math.sqrt(base);
+  }
+
+  res.json({
+    result: result.toFixed(2),
+    root
+  });
+  
+   
+  
+
+  
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
